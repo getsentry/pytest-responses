@@ -9,4 +9,4 @@
 /dist
 /build
 /.cache
-/.tox
+/.venv

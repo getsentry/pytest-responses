@@ -5,6 +5,8 @@ on:
       - "main"
       - "releases/**"
   pull_request:
+permissions:
+  contents: read
 defaults:
   run:
     shell: bash
@@ -13,17 +15,20 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.9", "3.11", "3.12"]
+        python-version: ["3.13", "3.14"]
     name: "test (Python ${{ matrix.python-version }})"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
           python-version: ${{ matrix.python-version }}
-      - name: Install Tox
-        run: pip install tox
+      - name: Run flake8
+        run: uv run --locked flake8 --extend-exclude .venv .
       - name: Run Tests
-        run: tox -e py
+        run: uv run --locked pytest .
 
   # Single stable check name for branch protection rules — require 'test-results'
   # instead of individual matrix jobs so adding/removing Python versions doesn't

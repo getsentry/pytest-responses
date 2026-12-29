@@ -1,0 +1,51 @@
+[project]
+name = "pytest-responses"
+version = "0.6.0"
+description = "py.test integration for responses"
+readme = "README.rst"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "David Cramer", email = "dcramer@gmail.com" }]
+requires-python = ">=3.13"
+classifiers = [
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development",
+    "Framework :: Pytest",
+]
+dependencies = [
+    "responses",
+    "pytest>=2.5",
+]
+
+[project.optional-dependencies]
+tests = ["flake8"]
+
+[project.urls]
+Homepage = "https://github.com/getsentry/pytest-responses"
+
+[project.entry-points.pytest11]
+pytest-responses = "pytest_responses"
+
+[dependency-groups]
+dev = ["pytest-responses[tests]"]
+
+[build-system]
+# 77 is the first setuptools that reads `license` as an SPDX expression.
+requires = ["setuptools >= 77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["pytest_responses"]
+
+[tool.uv.sources]
+pytest-responses = { workspace = true }
+
+[tool.pytest.ini_options]
+addopts = ["--strict-markers", "--tb=short", "-p", "no:doctest"]
+norecursedirs = ["bin", "dist", "docs", "htmlcov", ".*", "{args}"]
