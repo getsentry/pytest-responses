@@ -56,3 +56,22 @@ class TestSkip:
     def test_2(self):
         responses.add(responses.GET, 'http://responses.invalid', json='foo')
         assert requests.get('http://responses.invalid').json() == 'foo'
+
+
+def test_fixture_restores_adapter_before_withoutresponses(testdir):
+    testdir.makepyfile("""
+        import pytest
+        from requests.adapters import HTTPAdapter
+
+        original_send = HTTPAdapter.send
+
+        def test_with_fixture(responses):
+            assert HTTPAdapter.send is not original_send
+
+        @pytest.mark.withoutresponses
+        def test_without_responses():
+            assert HTTPAdapter.send is original_send
+    """)
+
+    result = testdir.runpytest_subprocess()
+    result.assert_outcomes(passed=2)
