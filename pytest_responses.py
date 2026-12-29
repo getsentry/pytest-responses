@@ -25,7 +25,10 @@ def pytest_runtest_setup(item):
         responses_.start()
 
 
+@pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_teardown(item):
+    # Let fixtures undo their patches before removing the outer mock.
+    yield
     if not get_withoutresponses_marker(item):
         try:
             responses_.stop()
